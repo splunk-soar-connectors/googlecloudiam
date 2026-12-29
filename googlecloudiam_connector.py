@@ -88,11 +88,15 @@ class GoogleCloudIamConnector(BaseConnector):
                 service_account_json, scopes=["https://www.googleapis.com/auth/cloud-platform"]
             )
 
-            self._client = googleapiclient.discovery.build(IAM_SERVICE_NAME, IAM_SERVICE_VERSION, credentials=credentials)
+            self._client = googleapiclient.discovery.build(
+                IAM_SERVICE_NAME, IAM_SERVICE_VERSION, credentials=credentials
+            )
 
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Could not create google api client: {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Could not create google api client: {err}"
+            )
 
         return phantom.APP_SUCCESS
 
@@ -101,13 +105,21 @@ class GoogleCloudIamConnector(BaseConnector):
             response = request.execute()
         except errors.HttpError as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Google API HTTP Error: {err}"), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Google API HTTP Error: {err}"), None
+            )
         except errors.Error as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Google API Request Error: {err}"), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Google API Request Error: {err}"),
+                None,
+            )
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Processing Request: {err}"), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Error Processing Request: {err}"),
+                None,
+            )
 
         return phantom.APP_SUCCESS, response
 
@@ -146,7 +158,9 @@ class GoogleCloudIamConnector(BaseConnector):
             return ret_val
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, LIST_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, LIST_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+        )
 
     def _handle_get_serviceaccountkey(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -172,7 +186,9 @@ class GoogleCloudIamConnector(BaseConnector):
             return ret_val
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, GET_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, GET_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+        )
 
     def _handle_delete_serviceaccountkey(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -198,7 +214,9 @@ class GoogleCloudIamConnector(BaseConnector):
             return ret_val
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, DELETE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, DELETE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+        )
 
     def _handle_create_serviceaccountkey(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -242,7 +260,9 @@ class GoogleCloudIamConnector(BaseConnector):
                 return action_result.set_status(phantom.APP_ERROR, err)
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, CREATE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, CREATE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+        )
 
     def _handle_get_serviceaccount(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -292,7 +312,9 @@ class GoogleCloudIamConnector(BaseConnector):
             return ret_val
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, DISABLE_SERVICE_ACCOUNT_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, DISABLE_SERVICE_ACCOUNT_SUCCESS_MESSAGE
+        )
 
     def _handle_enable_serviceaccount(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -385,7 +407,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
