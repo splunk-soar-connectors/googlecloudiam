@@ -32,7 +32,7 @@ from phantom.base_connector import BaseConnector
 from phantom.vault import Vault
 
 # Usage of the consts file is recommended
-from googlecloudiam_consts import *
+import googlecloudiam_consts as consts
 
 
 class RetVal(tuple):
@@ -57,23 +57,23 @@ class GoogleCloudIamConnector(BaseConnector):
                     error_code = e.args[0]
                     error_message = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = ERROR_CODE_MESSAGE
+                    error_code = consts.ERROR_CODE_MESSAGE
                     error_message = e.args[0]
             else:
-                error_code = ERROR_CODE_MESSAGE
-                error_message = ERROR_MESSAGE_UNAVAILABLE
+                error_code = consts.ERROR_CODE_MESSAGE
+                error_message = consts.ERROR_MESSAGE_UNAVAILABLE
         except:
-            error_code = ERROR_CODE_MESSAGE
-            error_message = ERROR_MESSAGE_UNAVAILABLE
+            error_code = consts.ERROR_CODE_MESSAGE
+            error_message = consts.ERROR_MESSAGE_UNAVAILABLE
 
         try:
-            if error_code in ERROR_CODE_MESSAGE:
+            if error_code in consts.ERROR_CODE_MESSAGE:
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
         except:
             self.debug_print("Error occurred while parsing the error message")
-            error_text = PARSE_ERROR_MESSAGE
+            error_text = consts.PARSE_ERROR_MESSAGE
 
         return error_text
 
@@ -81,7 +81,7 @@ class GoogleCloudIamConnector(BaseConnector):
         try:
             service_account_json = json.loads(self.key_json)
         except:
-            return action_result.set_status(phantom.APP_ERROR, INVALID_SERVICE_ACCOUNT_JSON)
+            return action_result.set_status(phantom.APP_ERROR, consts.INVALID_SERVICE_ACCOUNT_JSON)
 
         try:
             credentials = service_account.Credentials.from_service_account_info(
@@ -89,7 +89,7 @@ class GoogleCloudIamConnector(BaseConnector):
             )
 
             self._client = googleapiclient.discovery.build(
-                IAM_SERVICE_NAME, IAM_SERVICE_VERSION, credentials=credentials
+                consts.IAM_SERVICE_NAME, consts.IAM_SERVICE_VERSION, credentials=credentials
             )
 
         except Exception as e:
@@ -128,7 +128,7 @@ class GoogleCloudIamConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             self.save_progress("Test Connectivity Failed")
             return action_result.get_status()
 
@@ -140,7 +140,7 @@ class GoogleCloudIamConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -159,7 +159,7 @@ class GoogleCloudIamConnector(BaseConnector):
 
         action_result.add_data(response)
         return action_result.set_status(
-            phantom.APP_SUCCESS, LIST_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+            phantom.APP_SUCCESS, consts.LIST_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
         )
 
     def _handle_get_serviceaccountkey(self, param):
@@ -167,7 +167,7 @@ class GoogleCloudIamConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -187,7 +187,7 @@ class GoogleCloudIamConnector(BaseConnector):
 
         action_result.add_data(response)
         return action_result.set_status(
-            phantom.APP_SUCCESS, GET_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+            phantom.APP_SUCCESS, consts.GET_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
         )
 
     def _handle_delete_serviceaccountkey(self, param):
@@ -195,7 +195,7 @@ class GoogleCloudIamConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -215,7 +215,7 @@ class GoogleCloudIamConnector(BaseConnector):
 
         action_result.add_data(response)
         return action_result.set_status(
-            phantom.APP_SUCCESS, DELETE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+            phantom.APP_SUCCESS, consts.DELETE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
         )
 
     def _handle_create_serviceaccountkey(self, param):
@@ -223,7 +223,7 @@ class GoogleCloudIamConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -261,7 +261,7 @@ class GoogleCloudIamConnector(BaseConnector):
 
         action_result.add_data(response)
         return action_result.set_status(
-            phantom.APP_SUCCESS, CREATE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
+            phantom.APP_SUCCESS, consts.CREATE_SERVICE_ACCOUNT_KEY_SUCCESS_MESSAGE
         )
 
     def _handle_get_serviceaccount(self, param):
@@ -269,7 +269,7 @@ class GoogleCloudIamConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -287,14 +287,16 @@ class GoogleCloudIamConnector(BaseConnector):
             return ret_val
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, GET_SERVICE_ACCOUNT_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, consts.GET_SERVICE_ACCOUNT_SUCCESS_MESSAGE
+        )
 
     def _handle_disable_serviceaccount(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -313,7 +315,7 @@ class GoogleCloudIamConnector(BaseConnector):
 
         action_result.add_data(response)
         return action_result.set_status(
-            phantom.APP_SUCCESS, DISABLE_SERVICE_ACCOUNT_SUCCESS_MESSAGE
+            phantom.APP_SUCCESS, consts.DISABLE_SERVICE_ACCOUNT_SUCCESS_MESSAGE
         )
 
     def _handle_enable_serviceaccount(self, param):
@@ -321,7 +323,7 @@ class GoogleCloudIamConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         if not self._create_client(action_result):
-            self.save_progress(API_CLIENT_ERROR_MESSAGE)
+            self.save_progress(consts.API_CLIENT_ERROR_MESSAGE)
             return action_result.get_status()
 
         # Required values can be accessed directly
@@ -339,7 +341,9 @@ class GoogleCloudIamConnector(BaseConnector):
             return ret_val
 
         action_result.add_data(response)
-        return action_result.set_status(phantom.APP_SUCCESS, ENABLE_SERVICE_ACCOUNT_SUCCESS_MESSAGE)
+        return action_result.set_status(
+            phantom.APP_SUCCESS, consts.ENABLE_SERVICE_ACCOUNT_SUCCESS_MESSAGE
+        )
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS
