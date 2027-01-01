@@ -1,4 +1,4 @@
-# File: googlecloudiam_consts.py
+# This source file is googlecloudiam_consts.py.
 #
 # Copyright (c) 2021-2025 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: googlecloudiam_connector.py
+# This source file is googlecloudiam_connector.py.
 #
 # Copyright (c) 2021-2025 Splunk Inc.
 #
