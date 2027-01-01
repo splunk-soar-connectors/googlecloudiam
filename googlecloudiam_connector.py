@@ -62,7 +62,7 @@ class GoogleCloudIamConnector(BaseConnector):
             else:
                 error_code = consts.ERROR_CODE_MESSAGE
                 error_message = consts.ERROR_MESSAGE_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERROR_CODE_MESSAGE
             error_message = consts.ERROR_MESSAGE_UNAVAILABLE
 
@@ -71,7 +71,7 @@ class GoogleCloudIamConnector(BaseConnector):
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
-        except:
+        except BaseException:
             self.debug_print("Error occurred while parsing the error message")
             error_text = consts.PARSE_ERROR_MESSAGE
 
@@ -80,7 +80,7 @@ class GoogleCloudIamConnector(BaseConnector):
     def _create_client(self, action_result):
         try:
             service_account_json = json.loads(self.key_json)
-        except:
+        except BaseException:
             return action_result.set_status(phantom.APP_ERROR, consts.INVALID_SERVICE_ACCOUNT_JSON)
 
         try:
