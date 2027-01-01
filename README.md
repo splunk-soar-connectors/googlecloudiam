@@ -1,7 +1,7 @@
 # Google Cloud IAM
 
 Publisher: Splunk Community <br>
-Connector Version: 1.1.0 <br>
+Connector Version: 1.2.0 <br>
 Product Vendor: Google <br>
 Product Name: Cloud IAM <br>
 Minimum Product Version: 7.0.0
